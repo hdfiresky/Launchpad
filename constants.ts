@@ -27,6 +27,15 @@ export const APPS: AppDefinition[] = [
     href: "/novel-finder-pro/",
   },
   {
+    id: "novel-finder-lite",
+    title: "Novel Finder Lite",
+    description: "Lightweight web novel discovery tool.",
+    longDescription:
+      "A streamlined version of Novel Finder Pro. Search and discover web novels from Novelfire with a clean, fast interface.",
+    iconUrl: BASE_URL + "/novel-finder-lite/pwa-512x512.webp",
+    href: "/novel-finder-lite/",
+  },
+  {
     id: "asset-generator",
     title: "Asset Generator Pro",
     description: "One-click icon generation for web apps.",
@@ -44,15 +53,6 @@ export const APPS: AppDefinition[] = [
       "Organize your workflow with an intelligent task management application. This app allows you to create, track, and prioritize tasks across different statuses like 'To Do', 'In Progress', and 'Done'. Its standout feature is an AI-powered capability, which leverages the Gemini API to analyze complex tasks and automatically suggest smaller, manageable sub-tasks, helping you improve productivity and tackle big projects with ease.",
     iconUrl: BASE_URL + '/ai-powered-task-manager/pwa-512x512.webp',
     href: "/ai-powered-task-manager/",
-  },
-  {
-    id: "fleeting-notes",
-    title: "Fleeting Notes",
-    description: "Quick jots for passing thoughts or ideas.",
-    longDescription:
-      "Capture ideas as they occur—unstructured, instant, and meant to be processed or discarded shortly. Fleeting notes act as a temporary inbox of thoughts that may later evolve into refined, permanent knowledge.",
-    iconUrl: BASE_URL + "/fleeting-notes/icons/Icon-512.png",
-    href: "/fleeting-notes/",
   },
   {
     id: "deploy-helper",
@@ -91,5 +91,55 @@ export const APPS: AppDefinition[] = [
       "Quickly locate specific information within your epub collection. Upload a book and search for keywords or phrases to find exactly what you're looking for in seconds.",
     iconUrl: BASE_URL + "/epub-search/pwa-512x512.webp",
     href: "/epub-search/",
+  },
+  {
+    id: "oald-dictionary",
+    title: "OALD Dictionary",
+    description:
+      "Offline Oxford Advanced Learner's Dictionary (9th ed).",
+    longDescription:
+      "A seamless offline PWA dictionary based on OALD 9. Converted from LSD to DSL to JSON format for smooth, instant lookups without an internet connection. Perfect for English learners and language enthusiasts.",
+    iconUrl: BASE_URL + "/dict/icon-512x512.png",
+    href: "/dict/",
+  },
+  {
+    id: "diary",
+    title: "Diary",
+    description:
+      "Capture quick thoughts and daily life with encrypted backend.",
+    longDescription:
+      "A private, encrypted diary for capturing fleeting moments and daily reflections. Every entry is securely stored with end-to-end encryption, ensuring your thoughts remain yours alone. Simple, fast, and always available.",
+    iconUrl: BASE_URL + "/diary/icon-512x512.png",
+    href: "/diary/",
+  },
+  {
+    id: "zenith",
+    title: "Zenith",
+    description:
+      "All-in-one productivity suite with 10+ modular tools.",
+    longDescription:
+      "A comprehensive productivity powerhouse inspired by modern productivity methodologies. Includes fleeting notes, zettelkasten, budget tracker, social tracker, habit tracker, journal, task manager, pomodoro timer, goal planner, and more — all in one modular, privacy-first PWA.",
+    iconUrl: BASE_URL + "/zenith/pwa-512x512.webp",
+    href: "/zenith/",
+  },
+  {
+    id: "maths",
+    title: "Maths",
+    description:
+      "Arithmetic training with 40 progressive stages.",
+    longDescription:
+      "A progressive arithmetic training game with 40 stages covering addition, subtraction, multiplication, and division. Start with numbers 1–10, advance to 2–100, and tackle countdown challenges. Login to track your progress across all stages.",
+    iconUrl: BASE_URL + "/maths/pwa-512x512.png",
+    href: "/maths/",
+  },
+  {
+    id: "speed",
+    title: "Speed",
+    description:
+      "RSVP speed reading tool that plays books like movies.",
+    longDescription:
+      "A rapid serial visual presentation (RSVP) speed reading tool that lets you breeze through books at your own pace. Upload any ebook and experience it like a movie — words flash one at a time at your chosen speed, eliminating the need for eye movement and boosting reading speed dramatically.",
+    iconUrl: BASE_URL + "/speed/pwa-512x512.webp",
+    href: "/speed/",
   },
 ];
