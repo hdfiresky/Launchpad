@@ -27,13 +27,13 @@ export default defineConfig(({ mode }) => {
           "pwa-512x512.webp",
         ],
         manifest: {
-          name: "Problembuddy",
-          short_name: "Problem Buddy",
+          name: "Problembuddy — Portfolio",
+          short_name: "Problembuddy",
           start_url: "/",
           scope: "/",
           display: "standalone",
-          background_color: "#ffffff",
-          theme_color: "#ffffff",
+          background_color: "#FAF6EF",
+          theme_color: "#FAF6EF",
           icons: [
             {
               src: "/launchpad/pwa-192x192.webp?v=2025081804",

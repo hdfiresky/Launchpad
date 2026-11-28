@@ -1,103 +1,162 @@
-
-import React, { useState, useCallback } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Header } from './components/Header';
+import { Hero } from './components/Hero';
+import { Work } from './components/Work';
+import { About } from './components/About';
 import { Footer } from './components/Footer';
-import { AppGrid } from './components/AppGrid';
-import { AppList } from './components/AppList';
+import { SectionMarker } from './components/SectionMarker';
+import { Toolbar } from './components/Toolbar';
+import { IndexSheet } from './components/IndexSheet';
+import { IndexList } from './components/IndexList';
+import { CommandPalette } from './components/CommandPalette';
 import { DescriptionModal } from './components/DescriptionModal';
-import { APPS } from './constants';
-import type { AppDefinition, ViewMode } from './types';
-import { GridIcon } from './components/icons/GridIcon';
-import { ListIcon } from './components/icons/ListIcon';
+import { CaseStudy } from './components/CaseStudy';
+import { APPS, DISCIPLINES, spellCountTitle } from './constants';
+import { projectById } from './data/projects';
+import { useLocalStorage } from './hooks/useLocalStorage';
+import type { AppDefinition, FilterId, ViewMode } from './types';
 
-/**
- * The main application component.
- * It orchestrates the entire UI, including the header, footer,
- * main content area with app listings, and the view mode controls.
- * It also manages the state for the description modal.
- */
+/** Fixed, non-interactive atmosphere: faint rule grid, two washes, film grain. */
+const BackgroundLayers: React.FC = () => (
+  <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <div className="bg-grid" />
+    <div className="wash wash-violet" />
+    <div className="wash wash-jade" />
+    <div className="grain" />
+  </div>
+);
+
+const isApplePlatform = (): boolean =>
+  typeof navigator !== 'undefined' &&
+  /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
+
+const toolkitTitle = `${spellCountTitle(APPS.length)} tools, one shelf.`;
+
 const App: React.FC = () => {
-  // State to manage the current view mode ('grid' or 'list').
-  const [viewMode, setViewMode] = useState<ViewMode>('grid');
-  // State to hold the currently selected app, used to show the description modal.
+  const [view, setView] = useLocalStorage<ViewMode>('launchpad:view', 'grid');
+  const [filter, setFilter] = useState<FilterId>('all');
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [selectedApp, setSelectedApp] = useState<AppDefinition | null>(null);
-  // State to control the visibility of the description modal.
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  
-  /**
-   * Handles clicking on an app's info icon.
-   * It opens the description modal to show more details about the app.
-   * useCallback is used for performance optimization, preventing re-creation on re-renders.
-   */
-  const handleInfoClick = useCallback((app: AppDefinition) => {
-    setSelectedApp(app);
-    setIsModalOpen(true);
-  }, []);
+  const [studyId, setStudyId] = useState<string | null>(null);
 
-  /**
-   * Closes the description modal and resets the selected app state.
-   * useCallback ensures the function reference is stable.
-   */
-  const handleCloseModal = useCallback(() => {
-    setIsModalOpen(false);
+  const shortcutLabel = useMemo(() => (isApplePlatform() ? '⌘K' : 'Ctrl K'), []);
+
+  const visibleApps = useMemo(
+    () => (filter === 'all' ? APPS : APPS.filter((app) => app.category === filter)),
+    [filter],
+  );
+
+  const activeStudy = studyId ? projectById(studyId) ?? null : null;
+
+  const openPalette = useCallback(() => setPaletteOpen(true), []);
+  const closePalette = useCallback(() => setPaletteOpen(false), []);
+  const openDetails = useCallback((app: AppDefinition) => setSelectedApp(app), []);
+  const closeDetails = useCallback(() => setSelectedApp(null), []);
+  const openStudy = useCallback((id: string) => {
     setSelectedApp(null);
+    setStudyId(id);
   }, []);
+  const closeStudy = useCallback(() => setStudyId(null), []);
 
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const typing =
+        !!target &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+
+      // The dossier owns the screen; shortcuts stay out of its way.
+      if (studyId) return;
+
+      if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setPaletteOpen((open) => !open);
+        return;
+      }
+
+      if (event.key === '/' && !typing && !document.querySelector('[aria-modal="true"]')) {
+        event.preventDefault();
+        setPaletteOpen(true);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [studyId]);
 
   return (
-    <div className="min-h-screen flex flex-col font-sans text-slate-800 dark:text-slate-200">
-      <Header />
-      <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="text-center mb-12">
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">Your Personal Command Center</h1>
-            <p className="mt-4 max-w-2xl mx-auto text-lg text-slate-600 dark:text-slate-400">
-                A curated suite of powerful tools to solve problems, streamline your digital life, and boost productivity.
-            </p>
-        </div>
-        
-        <div className="mb-8">
-            <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-4">
-                <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100">Applications</h2>
-                 {/* View mode toggle buttons (Grid/List) */}
-                <div className="flex items-center space-x-2 p-1 bg-slate-200 dark:bg-slate-700 rounded-lg">
-                    <button
-                        onClick={() => setViewMode('grid')}
-                        className={`p-2 rounded-md transition-colors ${viewMode === 'grid' ? 'bg-white dark:bg-slate-800 text-brand-primary' : 'text-slate-500 dark:text-slate-400 hover:bg-slate-300 dark:hover:bg-slate-600'}`}
-                        aria-label="Grid View"
-                        aria-pressed={viewMode === 'grid'}
-                    >
-                        <GridIcon />
-                    </button>
-                    <button
-                        onClick={() => setViewMode('list')}
-                        className={`p-2 rounded-md transition-colors ${viewMode === 'list' ? 'bg-white dark:bg-slate-800 text-brand-primary' : 'text-slate-500 dark:text-slate-400 hover:bg-slate-300 dark:hover:bg-slate-600'}`}
-                        aria-label="List View"
-                        aria-pressed={viewMode === 'list'}
-                    >
-                       <ListIcon />
-                    </button>
-                </div>
-            </div>
-        </div>
+    <div id="top" className="relative min-h-[100dvh] bg-paper text-ink dark:bg-night dark:text-bone">
+      <BackgroundLayers />
 
-        {/* This container animates the view switch. The key forces a re-mount, re-triggering the animation. */}
-        <div key={viewMode} className="animate-fade-in-up">
-            {viewMode === 'grid' ? (
-                <AppGrid apps={APPS} onInfoClick={handleInfoClick} />
+      <a
+        href="#work"
+        className="sr-only z-50 focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:border focus:border-accent focus:bg-surface focus:px-4 focus:py-2 focus:text-[13px] focus:text-ink dark:focus:bg-night-surface dark:focus:text-bone"
+      >
+        Skip to the work
+      </a>
+
+      <Header onOpenSearch={openPalette} shortcutLabel={shortcutLabel} />
+
+      <main className="relative z-10">
+        <Hero />
+        <Work onOpenStudy={openStudy} />
+
+        <section
+          id="toolkit"
+          aria-labelledby="toolkit-title"
+          className="shell relative scroll-mt-20 border-t border-hairline pb-16 pt-12 dark:border-night-line lg:pb-24 lg:pt-16"
+        >
+          <SectionMarker
+            number="02"
+            label="The toolkit"
+            trailing={`${APPS.length} tools · ${DISCIPLINES.length - 1} disciplines`}
+          />
+
+          <div className="mt-6 grid gap-5 lg:mt-8 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <h2
+              id="toolkit-title"
+              className="font-display text-[clamp(2rem,4.4vw,5rem)] font-medium leading-[1.02] tracking-[-0.028em] text-ink dark:text-bone lg:col-span-6 3xl:text-[5.75rem] 4xl:text-[6.25rem]"
+            >
+              {toolkitTitle.replace(/\.$/, '')}
+              <span className="text-jade dark:text-night-jade">.</span>
+            </h2>
+            <p className="max-w-[48ch] text-[13.5px] leading-[1.7] text-muted dark:text-night-muted lg:col-span-5 lg:col-start-8 lg:text-right">
+              The suite I use most weeks: reading aids, build utilities and AI experiments. All
+              fifteen share one origin and open in this tab.
+            </p>
+          </div>
+
+          <div className="mt-7">
+            <Toolbar
+              filter={filter}
+              onFilterChange={setFilter}
+              view={view}
+              onViewChange={setView}
+              shown={visibleApps.length}
+            />
+          </div>
+
+          <div key={`${filter}-${view}`} className="mt-5 sm:mt-6">
+            {view === 'grid' ? (
+              <IndexSheet
+                apps={visibleApps}
+                showContact={filter === 'all'}
+                onInfo={openDetails}
+              />
             ) : (
-                <AppList apps={APPS} onInfoClick={handleInfoClick} />
+              <IndexList apps={visibleApps} onInfo={openDetails} />
             )}
-        </div>
+          </div>
+        </section>
+
+        <About />
       </main>
+
       <Footer />
-      {/* The DescriptionModal is rendered only when an app is selected, improving performance. */}
-      {selectedApp && (
-        <DescriptionModal
-            isOpen={isModalOpen}
-            onClose={handleCloseModal}
-            app={selectedApp}
-        />
-      )}
+
+      <CommandPalette isOpen={paletteOpen} onClose={closePalette} onOpenStudy={openStudy} />
+      <DescriptionModal app={selectedApp} onClose={closeDetails} onOpenStudy={openStudy} />
+      <CaseStudy project={activeStudy} onClose={closeStudy} onSelect={setStudyId} />
     </div>
   );
 };

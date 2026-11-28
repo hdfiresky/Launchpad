@@ -1,3 +1,11 @@
+/**
+ * The four disciplines the collection is indexed by.
+ * Order is meaningful: it drives the filter bar.
+ */
+export type Category = 'read' | 'build' | 'organize' | 'explore';
+
+/** A filter is either a discipline or the unfiltered index. */
+export type FilterId = 'all' | Category;
 
 /**
  * Defines the structure for an application that can be displayed on the homepage.
@@ -15,6 +23,12 @@ export interface AppDefinition {
   iconUrl: string;
   /** The destination URL when the application is launched. */
   href: string;
+  /** The discipline this tool belongs to. */
+  category: Category;
+  /** Public source repository, when there is one to link to. */
+  repoUrl?: string;
+  /** Matches an entry in `data/projects.ts`, when a full case study exists. */
+  caseStudyId?: string;
 }
 
 /**

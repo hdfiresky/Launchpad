@@ -1,87 +1,146 @@
-
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import type { AppDefinition } from '../types';
-import { ExternalLinkIcon } from './icons/ExternalLinkIcon';
+import { CATEGORY_LABELS, formatIndex, indexOfApp } from '../constants';
+import { useModalBehavior } from '../hooks/useModalBehavior';
+import { CloseIcon } from './icons/CloseIcon';
+import { ArrowUpRightIcon } from './icons/ArrowUpRightIcon';
 
 interface DescriptionModalProps {
-    /** Controls whether the modal is visible. */
-    isOpen: boolean;
-    /** Function to call when the modal should be closed (e.g., clicking the overlay or Cancel button). */
-    onClose: () => void;
-    /** The application data to display in the modal. */
-    app: AppDefinition;
+  app: AppDefinition | null;
+  onClose: () => void;
+  onOpenStudy: (id: string) => void;
 }
 
-/**
- * A modal dialog that gracefully animates into view to display detailed information about an application.
- * It provides the user with an option to proceed to the app or to close the modal.
- * The component is designed to be accessible, closing on overlay clicks.
- */
-export const DescriptionModal: React.FC<DescriptionModalProps> = ({ isOpen, onClose, app }) => {
-    // State to manage the animation, allowing for a smooth entrance.
-    const [isShowing, setIsShowing] = useState(false);
+/** Detail sheet for a single tool: what it is, what it does, how to open it. */
+export const DescriptionModal: React.FC<DescriptionModalProps> = ({
+  app,
+  onClose,
+  onOpenStudy,
+}) => {
+  const panelRef = useModalBehavior<HTMLDivElement>(!!app, onClose);
 
-    useEffect(() => {
-        // When the modal is set to open, we delay setting `isShowing` to true.
-        // This allows React to render the component with its initial (hidden) styles first,
-        // and then apply the 'showing' styles, triggering the CSS transition.
-        if (isOpen) {
-            const timer = setTimeout(() => setIsShowing(true), 10);
-            return () => clearTimeout(timer);
-        } else {
-            setIsShowing(false);
-        }
-    }, [isOpen]);
+  if (!app) return null;
 
-    // If the modal isn't open, render nothing.
-    if (!isOpen) return null;
+  const caseStudyId = app.caseStudyId;
 
-    // Note: A more robust implementation would handle the 'Escape' key to close the modal and implement a full focus trap.
-    return (
-        <div 
-            className={`fixed inset-0 z-50 flex justify-center items-center p-4 transition-opacity duration-300 ease-out ${isShowing ? 'bg-black bg-opacity-60' : 'bg-opacity-0'}`}
+  return (
+    <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6">
+      <div
+        className="fade-in absolute inset-0 bg-ink/30 backdrop-blur-[3px] dark:bg-black/65"
+        onClick={onClose}
+        aria-hidden="true"
+      />
+
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="app-dialog-title"
+        aria-describedby="app-dialog-summary app-dialog-detail"
+        tabIndex={-1}
+        className="panel-in relative z-10 flex max-h-[92dvh] w-full max-w-[560px] flex-col overflow-hidden rounded-t-[4px] border border-hairline bg-surface shadow-[0_30px_80px_-24px_rgba(26,23,33,0.5)] focus-visible:outline-none dark:border-night-line dark:bg-night-surface dark:shadow-[0_30px_100px_-18px_rgba(0,0,0,0.85)] sm:rounded-[3px] 3xl:max-w-[620px]"
+      >
+        <div className="flex items-center justify-between gap-4 border-b border-hairline px-5 py-3 dark:border-night-line">
+          <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted dark:text-night-muted">
+            {formatIndex(indexOfApp(app.id))} / {CATEGORY_LABELS[app.category]}
+          </p>
+          <button
+            type="button"
             onClick={onClose}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="modal-title"
-        >
-            <div 
-                className={`bg-white dark:bg-slate-800 rounded-xl shadow-2xl w-full max-w-md m-4 transform transition-all duration-300 ease-out ${isShowing ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
-                // Prevents closing the modal when clicking inside the content area.
-                onClick={(e) => e.stopPropagation()}
-            >
-                <div className="p-6">
-                    <div className="flex items-center space-x-4 mb-4">
-                        <div className="h-14 w-14 flex-shrink-0 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-slate-700">
-                            <img src={app.iconUrl} alt={`${app.title} icon`} className="h-9 w-9 object-contain" />
-                        </div>
-                        <div>
-                            <h2 id="modal-title" className="text-2xl font-bold text-slate-900 dark:text-white">{app.title}</h2>
-                            <p className="text-slate-500 dark:text-slate-400">{app.description}</p>
-                        </div>
-                    </div>
-
-                    <p className="text-slate-600 dark:text-slate-300 mb-6">
-                        {app.longDescription}
-                    </p>
-
-                    <div className="flex flex-col sm:flex-row-reverse gap-3">
-                        <a
-                            href={app.href}
-                            className="w-full sm:w-auto inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-brand-primary hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-slate-800 transition-colors no-underline"
-                        >
-                            Go to App
-                            <ExternalLinkIcon className="ml-2 -mr-1 h-5 w-5" />
-                        </a>
-                        <button
-                            onClick={onClose}
-                            className="w-full sm:w-auto inline-flex justify-center px-4 py-2 border border-slate-300 dark:border-slate-600 text-sm font-medium rounded-md text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-slate-800 transition-colors"
-                        >
-                            Close
-                        </button>
-                    </div>
-                </div>
-            </div>
+            aria-label="Close details"
+            className="tap -mr-1.5 flex h-7 w-7 items-center justify-center rounded-[2px] text-muted transition-colors duration-200 hover:bg-ink/[0.06] hover:text-ink active:bg-ink/10 dark:text-night-muted dark:hover:bg-bone/10 dark:hover:text-bone dark:active:bg-bone/15"
+          >
+            <CloseIcon className="h-4 w-4" />
+          </button>
         </div>
-    );
+
+        <div className="overflow-y-auto overscroll-contain px-5 py-6 sm:px-7 sm:py-7 3xl:px-8 3xl:py-8">
+          <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-[3px] border border-black/[0.07] bg-[#FBF8F2] shadow-[inset_0_1px_2px_rgba(26,23,33,0.06)] 3xl:h-[72px] 3xl:w-[72px]">
+            <img
+              src={app.iconUrl}
+              alt=""
+              width={44}
+              height={44}
+              loading="lazy"
+              decoding="async"
+              className="h-11 w-11 object-contain 3xl:h-12 3xl:w-12"
+            />
+          </div>
+
+          <h2
+            id="app-dialog-title"
+            className="mt-5 font-display text-[clamp(1.85rem,3.4vw,3rem)] font-medium leading-[1.05] tracking-[-0.025em] text-ink dark:text-bone"
+          >
+            {app.title}
+          </h2>
+
+          <p
+            id="app-dialog-summary"
+            className="mt-2 text-[14.5px] leading-snug text-muted dark:text-night-muted 3xl:text-[15.5px]"
+          >
+            {app.description}
+          </p>
+
+          <hr className="my-5 h-px w-full border-0 bg-hairline dark:bg-night-line" />
+
+          <p
+            id="app-dialog-detail"
+            className="text-[14.5px] leading-[1.7] text-ink/80 dark:text-bone/80 3xl:text-[15.5px]"
+          >
+            {app.longDescription}
+          </p>
+
+          {caseStudyId || app.repoUrl ? (
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-hairline pt-4 dark:border-night-line">
+              {caseStudyId ? (
+                <button
+                  type="button"
+                  onClick={() => onOpenStudy(caseStudyId)}
+                  className="tap-block group inline-flex h-11 items-center gap-1.5 text-[12.5px] text-accent dark:text-night-accent"
+                >
+                  <span className="border-b border-accent/40 pb-0.5 transition-colors duration-200 group-hover:border-accent dark:border-night-accent/40 dark:group-hover:border-night-accent">
+                    Read the case study
+                  </span>
+                  <ArrowUpRightIcon className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </button>
+              ) : null}
+
+              {app.repoUrl ? (
+                <a
+                  href={app.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tap-block inline-flex h-11 items-center font-mono text-[9px] uppercase tracking-[0.16em] text-muted transition-colors duration-200 hover:text-ink dark:text-night-muted dark:hover:text-bone"
+                >
+                  Source ↗
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ) : null}
+            </div>
+          ) : null}
+
+          <p className="mt-5 font-mono text-[9px] uppercase tracking-[0.18em] text-muted dark:text-night-muted">
+            Same origin — opens in this tab
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-2 border-t border-hairline px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 dark:border-night-line sm:flex-row sm:items-center sm:justify-end sm:pb-4">
+          <button
+            type="button"
+            onClick={onClose}
+            className="tap-block inline-flex h-10 items-center justify-center rounded-[2px] border border-hairline px-4 text-[13px] text-muted transition-colors duration-200 hover:border-ink/25 hover:text-ink active:bg-ink/[0.05] dark:border-night-line dark:text-night-muted dark:hover:border-bone/30 dark:hover:text-bone dark:active:bg-bone/10"
+          >
+            Close
+          </button>
+          <a
+            href={app.href}
+            className="tap-block group inline-flex h-10 items-center justify-center gap-2 rounded-[2px] bg-accent px-5 text-[13px] font-medium text-white transition-colors duration-200 hover:bg-accent/90 active:bg-accent/80 dark:bg-night-accent dark:text-night dark:hover:bg-night-accent/90 dark:active:bg-night-accent/80"
+          >
+            Launch app
+            <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
 };

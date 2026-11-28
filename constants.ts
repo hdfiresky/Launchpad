@@ -1,145 +1,244 @@
-import type { AppDefinition } from "./types";
+import type { AppDefinition, Category, FilterId } from './types';
 
 /**
  * An array of application definitions.
  * This is the central configuration for all the apps displayed on the homepage.
  * To add a new app, simply add a new object to this array following the AppDefinition interface.
  */
-export const BASE_URL = "https://problembuddy.com";
+export const BASE_URL = 'https://problembuddy.com';
 
 export const APPS: AppDefinition[] = [
   {
-    id: "dramaverse",
-    title: "Dramaverse",
-    description: "Track, rate, and explore top K-dramas and C-dramas.",
+    id: 'dramaverse',
+    title: 'Dramaverse',
+    description: 'Track the Asian dramas you watch, rate them, and find the next one.',
     longDescription:
-      "Explore a vast universe of television dramas from across Asia and beyond. Get recommendations, read reviews, and find your next binge-worthy show with Dramaverse.",
-    iconUrl: BASE_URL + "/dramaverse/pwa-512x512.webp",
-    href: "/dramaverse/",
+      'A viewing log for K-dramas and C-dramas: ratings, watch status, and a shortlist for the evenings when choosing takes longer than watching. Built as a PWA, so it works from the couch.',
+    iconUrl: BASE_URL + '/dramaverse/pwa-512x512.webp',
+    href: '/dramaverse/',
+    category: 'explore',
+    repoUrl: 'https://github.com/hdfiresky/Dramaverse',
+    caseStudyId: 'dramaverse',
   },
   {
-    id: "novel-finder-pro",
-    title: "Novel Finder Pro",
-    description: "Your personal web novel discovery tool.",
+    id: 'novel-finder-pro',
+    title: 'Novel Finder Pro',
+    description: 'Search a large web-novel catalogue and narrow it down to something readable.',
     longDescription:
-      "Discover your next favorite read with Novel Finder Pro. Our advanced algorithm helps you find hidden gems and popular web novels tailored to your unique taste.",
-    iconUrl: BASE_URL + "/novel-finder-pro/pwa-512x512.webp",
-    href: "/novel-finder-pro/",
+      'Query thousands of translated web novels by title, genre, and status, then filter down to the few you would actually start tonight. Results open straight on the source site.',
+    iconUrl: BASE_URL + '/novel-finder-pro/pwa-512x512.webp',
+    href: '/novel-finder-pro/',
+    category: 'read',
+    repoUrl: 'https://github.com/hdfiresky/Novel-Finder-Pro',
+    caseStudyId: 'novel-finder',
   },
   {
-    id: "novel-finder-lite",
-    title: "Novel Finder Lite",
-    description: "Lightweight web novel discovery tool.",
+    id: 'novel-finder-lite',
+    title: 'Novel Finder Lite',
+    description: 'The same novel search, stripped to one fast screen.',
     longDescription:
-      "A streamlined version of Novel Finder Pro. Search and discover web novels from Novelfire with a clean, fast interface.",
-    iconUrl: BASE_URL + "/novel-finder-lite/pwa-512x512.webp",
-    href: "/novel-finder-lite/",
+      'A smaller Novel Finder for quick lookups: one search field, one result list, nothing else. Useful when you know roughly what you want and have no interest in browsing.',
+    iconUrl: BASE_URL + '/novel-finder-lite/pwa-512x512.webp',
+    href: '/novel-finder-lite/',
+    category: 'read',
   },
   {
-    id: "asset-generator",
-    title: "Asset Generator Pro",
-    description: "One-click icon generation for web apps.",
+    id: 'asset-generator',
+    title: 'Asset Generator Pro',
+    description: 'One image in, a full set of PWA and extension icons out.',
     longDescription:
-      "Streamline your development workflow by generating complete icon sets for Progressive Web Apps (PWAs) and browser extensions from a single image. This tool automatically removes white backgrounds, previews the result, and generates all the necessary icon sizes in a downloadable zip file.",
-    iconUrl: BASE_URL + "/asset-generator/pwa-512x512.webp",
-    href: "/asset-generator/",
+      'Drop in a square image and get every icon size a PWA or browser extension asks for, zipped and named correctly. It removes a white background first and previews the result before you download.',
+    iconUrl: BASE_URL + '/asset-generator/pwa-512x512.webp',
+    href: '/asset-generator/',
+    category: 'build',
+    repoUrl: 'https://github.com/hdfiresky/Asset-Generator',
+    caseStudyId: 'asset-generator',
   },
   {
-    id: "ai-powered-task-manager",
-    title: "AI-Powered Task Manager",
-    description:
-      "AI-powered task manager with auto sub-tasks.",
+    id: 'ai-powered-task-manager',
+    title: 'AI-Powered Task Manager',
+    description: 'A task board that breaks vague jobs into steps you can actually start.',
     longDescription:
-      "Organize your workflow with an intelligent task management application. This app allows you to create, track, and prioritize tasks across different statuses like 'To Do', 'In Progress', and 'Done'. Its standout feature is an AI-powered capability, which leverages the Gemini API to analyze complex tasks and automatically suggest smaller, manageable sub-tasks, helping you improve productivity and tackle big projects with ease.",
+      'Tasks move across To do, In progress, and Done. Paste in something too large to begin and the Gemini-backed helper proposes smaller steps. Everything else is an ordinary, fast kanban board.',
     iconUrl: BASE_URL + '/ai-powered-task-manager/pwa-512x512.webp',
-    href: "/ai-powered-task-manager/",
+    href: '/ai-powered-task-manager/',
+    category: 'organize',
+    repoUrl: 'https://github.com/hdfiresky/AI-Powered-Task-Manager',
+    caseStudyId: 'task-manager',
   },
   {
-    id: "deploy-helper",
-    title: "Deploy Helper",
-    description:
-      "CI/CD guide with zero-downtime and instant rollbacks.",
+    id: 'deploy-helper',
+    title: 'Deploy Helper',
+    description: 'A field guide to zero-downtime deploys and instant rollbacks.',
     longDescription:
-      "This application is a comprehensive, interactive guide to a production-grade CI/CD pipeline. It showcases a robust architecture using GitHub Actions for automation, Nginx with a symbolic link strategy for zero-downtime deployments, and security best practices. Explore step-by-step guides for automated CI/CD, server-side scripting, or one-click Windows deployment, all designed for reliability and instant rollbacks.",
-    iconUrl: BASE_URL + "/deploy-helper/pwa-512x512.png",
-    href: "/deploy-helper/",
+      'The deploy setup behind these apps, written down: GitHub Actions, Nginx with a symlinked release directory, and a rollback that takes one command. Read it as a tutorial or copy the scripts.',
+    iconUrl: BASE_URL + '/deploy-helper/pwa-512x512.png',
+    href: '/deploy-helper/',
+    category: 'build',
+    repoUrl: 'https://github.com/hdfiresky/GitHub-deploy-helper',
+    caseStudyId: 'platform',
   },
   {
-    id: "tutorial",
-    title: "Tutorial Generator",
-    description:
-      "Multi-agent AI that builds tutorials in real time.",
+    id: 'tutorial',
+    title: 'Tutorial Generator',
+    description: 'Four agents outline, research, write, and assemble a tutorial while you watch.',
     longDescription:
-      "This application leverages a simulated multi-agent system to automatically generate detailed tutorials. Simply provide a topic, and the AI agents will collaborate: Agent 1 creates a logical outline, Agent 4 researches current information if needed, Agent 2 writes the content for each section, and Agent 3 assembles and formats the final tutorial. Watch the process unfold in real-time through the activity log.",
-    iconUrl: BASE_URL + "/tutorial/pwa-512x512.webp",
-    href: "/tutorial/",
+      'Give it a topic and watch the work move between agents: one drafts an outline, one checks facts, one writes each section, one assembles the result. The activity log shows every handoff, which is the interesting part.',
+    iconUrl: BASE_URL + '/tutorial/pwa-512x512.webp',
+    href: '/tutorial/',
+    category: 'build',
+    repoUrl: 'https://github.com/hdfiresky/Tutorials',
+    caseStudyId: 'tutorials',
   },
   {
-    id: "epub-tagger",
-    title: "Epub Tagger",
-    description: "Smart tagging for your digital book collection.",
+    id: 'playground',
+    title: 'Agentic Flow',
+    description: 'Wire AI agents into a flow and watch each answer become the next input.',
     longDescription:
-      "Organize your digital library effortlessly. Upload your epub files and let our powerful algorithm analyze the content to assign relevant and accurate tags automatically.",
-    iconUrl: BASE_URL + "/epub-tagger/pwa-512x512.webp",
-    href: "/epub-tagger/",
+      'A visual canvas for multi-agent workflows. Drag agent nodes onto the board, connect them with keyword-labelled edges, and run a question through the graph. Every node has its own role prompt and calls Gemini; conditional edges route on the text the previous node returned.',
+    iconUrl: '/launchpad/playground-icon.svg',
+    href: '/playground/',
+    category: 'build',
+    repoUrl: 'https://github.com/hdfiresky/Agentic-Flow',
+    caseStudyId: 'agentic-flow',
   },
   {
-    id: "epub-search",
-    title: "Epub Search",
-    description: "Instantly locate keywords inside your EPUB books.",
+    id: 'epub-tagger',
+    title: 'Epub Tagger',
+    description: 'Reads your EPUBs and tags them so the shelf stays searchable.',
     longDescription:
-      "Quickly locate specific information within your epub collection. Upload a book and search for keywords or phrases to find exactly what you're looking for in seconds.",
-    iconUrl: BASE_URL + "/epub-search/pwa-512x512.webp",
-    href: "/epub-search/",
+      'Upload a book and the tagger proposes genre, tone, and subject tags from its text. Useful for libraries where filenames stopped being descriptive years ago. Files never leave the browser.',
+    iconUrl: BASE_URL + '/epub-tagger/pwa-512x512.webp',
+    href: '/epub-tagger/',
+    category: 'read',
+    repoUrl: 'https://github.com/hdfiresky/ePub-Genre-Finder',
+    caseStudyId: 'epub-suite',
   },
   {
-    id: "oald-dictionary",
-    title: "OALD Dictionary",
-    description:
-      "Offline Oxford Advanced Learner's Dictionary (9th ed).",
+    id: 'epub-search',
+    title: 'Epub Search',
+    description: 'Find a phrase inside a whole book in about a second.',
     longDescription:
-      "A seamless offline PWA dictionary based on OALD 9. Converted from LSD to DSL to JSON format for smooth, instant lookups without an internet connection. Perfect for English learners and language enthusiasts.",
-    iconUrl: BASE_URL + "/dict/icon-512x512.png",
-    href: "/dict/",
+      'Load an EPUB and search it like a document rather than a stack of pages. Matches come with surrounding context, so you can tell whether it is the passage you remembered.',
+    iconUrl: BASE_URL + '/epub-search/pwa-512x512.webp',
+    href: '/epub-search/',
+    category: 'read',
+    repoUrl: 'https://github.com/hdfiresky/ePub-Keyword-Counter',
+    caseStudyId: 'epub-suite',
   },
   {
-    id: "diary",
-    title: "Diary",
-    description:
-      "Capture quick thoughts and daily life with encrypted backend.",
+    id: 'oald-dictionary',
+    title: 'OALD Dictionary',
+    description: "The Oxford Advanced Learner's Dictionary, offline, as a PWA.",
     longDescription:
-      "A private, encrypted diary for capturing fleeting moments and daily reflections. Every entry is securely stored with end-to-end encryption, ensuring your thoughts remain yours alone. Simple, fast, and always available.",
-    iconUrl: BASE_URL + "/diary/icon-512x512.png",
-    href: "/diary/",
+      'The ninth edition of the OALD, converted to JSON and shipped as an offline app. Lookups are instant and work on a plane. Install it once and it stays available.',
+    iconUrl: BASE_URL + '/dict/icon-512x512.png',
+    href: '/dict/',
+    category: 'read',
   },
   {
-    id: "zenith",
-    title: "Zenith",
-    description:
-      "All-in-one productivity suite with 10+ modular tools.",
+    id: 'diary',
+    title: 'Diary',
+    description: 'A private journal with encrypted entries and no social features.',
     longDescription:
-      "A comprehensive productivity powerhouse inspired by modern productivity methodologies. Includes fleeting notes, zettelkasten, budget tracker, social tracker, habit tracker, journal, task manager, pomodoro timer, goal planner, and more — all in one modular, privacy-first PWA.",
-    iconUrl: BASE_URL + "/zenith/pwa-512x512.webp",
-    href: "/zenith/",
+      'Write a few lines about the day and close the tab. Entries are encrypted before they are stored, and there is nothing to share, follow, or keep a streak of.',
+    iconUrl: BASE_URL + '/diary/icon-512x512.png',
+    href: '/diary/',
+    category: 'organize',
   },
   {
-    id: "maths",
-    title: "Maths",
-    description:
-      "Arithmetic training with 40 progressive stages.",
+    id: 'zenith',
+    title: 'Zenith',
+    description: 'Twenty-five productivity systems in one app, on Android and the web.',
     longDescription:
-      "A progressive arithmetic training game with 40 stages covering addition, subtraction, multiplication, and division. Start with numbers 1–10, advance to 2–100, and tackle countdown challenges. Login to track your progress across all stages.",
-    iconUrl: BASE_URL + "/maths/pwa-512x512.png",
-    href: "/maths/",
+      'Tasks, habits, a focus timer, notes, a zettelkasten, budgets, a journal, a family tree, and enough modules to ignore most of them. It began as a web app and was rebuilt on Expo and React Native, so the same code runs as an Android app and a browser app against one encrypted vault.',
+    iconUrl: BASE_URL + '/zenith/pwa-512x512.webp',
+    href: '/zenith/',
+    category: 'organize',
+    caseStudyId: 'zenith',
   },
   {
-    id: "speed",
-    title: "Speed",
-    description:
-      "RSVP speed reading tool that plays books like movies.",
+    id: 'maths',
+    title: 'Maths',
+    description: 'Arithmetic drills across 40 stages, from 1–10 up to countdowns.',
     longDescription:
-      "A rapid serial visual presentation (RSVP) speed reading tool that lets you breeze through books at your own pace. Upload any ebook and experience it like a movie — words flash one at a time at your chosen speed, eliminating the need for eye movement and boosting reading speed dramatically.",
-    iconUrl: BASE_URL + "/speed/pwa-512x512.webp",
-    href: "/speed/",
+      'Progressive mental-arithmetic practice: addition and subtraction first, then multiplication and division, ending with countdown rounds. Sign in to keep your place across stages.',
+    iconUrl: BASE_URL + '/maths/pwa-512x512.png',
+    href: '/maths/',
+    category: 'explore',
+  },
+  {
+    id: 'speed',
+    title: 'Speed',
+    description: 'RSVP reading: one word at a time, as fast as you can follow.',
+    longDescription:
+      'Upload an ebook and read it in rapid serial visual presentation, one word per flash. There is no eye movement, so the pace is set by comprehension rather than by line length. Speed and chunk size are adjustable.',
+    iconUrl: BASE_URL + '/speed/pwa-512x512.png',
+    href: '/speed/',
+    category: 'read',
   },
 ];
+
+/** Display labels for each discipline, in filter-bar order. */
+export const DISCIPLINES: ReadonlyArray<{ id: FilterId; label: string }> = [
+  { id: 'all', label: 'All' },
+  { id: 'read', label: 'Read' },
+  { id: 'build', label: 'Build' },
+  { id: 'organize', label: 'Organize' },
+  { id: 'explore', label: 'Explore' },
+];
+
+export const CATEGORY_LABELS: Record<Category, string> = {
+  read: 'Read',
+  build: 'Build',
+  organize: 'Organize',
+  explore: 'Explore',
+};
+
+/** Live count for every filter, including the unfiltered index. */
+export const FILTER_COUNTS: Record<FilterId, number> = {
+  all: APPS.length,
+  read: APPS.filter((app) => app.category === 'read').length,
+  build: APPS.filter((app) => app.category === 'build').length,
+  organize: APPS.filter((app) => app.category === 'organize').length,
+  explore: APPS.filter((app) => app.category === 'explore').length,
+};
+
+/** One-based position of an app in the full index, independent of the active filter. */
+export const indexOfApp = (id: string): number => APPS.findIndex((app) => app.id === id) + 1;
+
+/** Two-digit index number, e.g. 7 → "07". */
+export const formatIndex = (value: number): string => String(value).padStart(2, '0');
+
+const NUMBER_WORDS = [
+  'zero',
+  'one',
+  'two',
+  'three',
+  'four',
+  'five',
+  'six',
+  'seven',
+  'eight',
+  'nine',
+  'ten',
+  'eleven',
+  'twelve',
+  'thirteen',
+  'fourteen',
+  'fifteen',
+  'sixteen',
+  'seventeen',
+  'eighteen',
+  'nineteen',
+  'twenty',
+];
+
+/** Spelled-out count for display copy, e.g. 15 → "fifteen". */
+export const spellCount = (value: number): string => NUMBER_WORDS[value] ?? String(value);
+
+/** Spelled-out count with an initial capital, for the start of a sentence. */
+export const spellCountTitle = (value: number): string => {
+  const word = spellCount(value);
+  return word.charAt(0).toUpperCase() + word.slice(1);
+};
