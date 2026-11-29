@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { Proof } from './components/Proof';
 import { Work } from './components/Work';
 import { About } from './components/About';
 import { Footer } from './components/Footer';
@@ -202,6 +203,7 @@ const App: React.FC<AppProps> = ({ initialStudyId, solo = false }) => {
 
       <main className="relative z-10">
         <Hero />
+        <Proof onOpenStudy={openStudy} />
         <Work onOpenStudy={openStudy} />
 
         <section
