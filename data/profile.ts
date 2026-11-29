@@ -19,7 +19,7 @@ export const PROFILE = {
   /** Headline is split so the layout can control the line breaks. */
   headline: ['Fifteen apps in production.', 'Built and maintained alone.'],
   intro:
-    'I build the whole path: React and React Native interfaces, Express and MySQL APIs, Gemini-backed agents, and the deploy script that ships them. The largest thing here is Zenith — twenty-five modules, an Android client and a web client, and a vault the server cannot read.',
+    'I build the whole path: React and React Native interfaces, Express and MySQL APIs, Gemini-backed agents, and the deploy script that ships them. The largest thing here is Zenith — twenty-four modules, an Android client and a web client, and a vault the server cannot read.',
   now: 'Building the next version of Problembuddy.',
   bio: [
     'I build small products end to end and then keep them running: the interface, the API, the schema and the deploy script. Most of what I know came from fixing them afterwards.',

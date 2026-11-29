@@ -149,7 +149,7 @@ export const APPS: AppDefinition[] = [
   {
     id: 'zenith',
     title: 'Zenith',
-    description: 'Twenty-five productivity systems in one app, on Android and the web.',
+    description: 'Twenty-four productivity systems in one app, on Android and the web.',
     longDescription:
       'Tasks, habits, a focus timer, notes, a zettelkasten, budgets, a journal, a family tree, and enough modules to ignore most of them. It began as a web app and was rebuilt on Expo and React Native, so the same code runs as an Android app and a browser app against one encrypted vault.',
     iconUrl: BASE_URL + '/zenith/pwa-512x512.webp',

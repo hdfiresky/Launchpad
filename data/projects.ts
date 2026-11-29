@@ -71,11 +71,11 @@ export const PROJECTS: Project[] = [
     year: '2025—2026',
     tier: 'lead',
     tagline:
-      'Twenty-five productivity modules on Android and the web, backed by a vault the server cannot read.',
+      'Twenty-four productivity modules on Android and the web, backed by a vault the server cannot read.',
     summary:
-      'Zenith holds tasks, habits, a focus timer, notes, a Zettelkasten, money, food and a family tree — twenty-five modules over one storage layer. It began as a Vite web app and was rebuilt on Expo and React Native, so the same TypeScript runs as an Android app and a browser app against the same encrypted vault.',
+      'Zenith holds tasks, habits, a focus timer, notes, a Zettelkasten, money, food and a family tree — twenty-four modules over one storage layer. It began as a Vite web app and was rebuilt on Expo and React Native, so the same TypeScript runs as an Android app and a browser app against the same encrypted vault.',
     problem:
-      'Two problems, really. Productivity apps want your data on their server, and I wanted a database I control that still has accounts and sync. And twenty-five modules is where a codebase normally turns into twenty-five copies of the same list screen with small differences that drift apart.',
+      'Two problems, really. Productivity apps want your data on their server, and I wanted a database I control that still has accounts and sync. And twenty-four modules is where a codebase normally turns into twenty-four copies of the same list screen with small differences that drift apart.',
     approach:
       'Modules never touch the network or the database. They read and write through one storage service, which encrypts before it saves, keeps an encrypted mirror for offline reads, and reconciles versions. Every module is a component in a map keyed by id, reached through one dynamic route, so navigation, capture, notifications and conflict handling exist once in the shell.',
     highlights: [
@@ -84,7 +84,7 @@ export const PROJECTS: Project[] = [
         body: 'PBKDF2-SHA256 at 100,000 iterations with a 16-byte salt turns the passphrase into a wrapping key. That key wraps a random 32-byte AES-256-GCM master key, stored as users.wrapped_key; records are { e2ee, iv, content } and the server never holds plaintext. What it does not cover: the client sends the passphrase at login, so a compromised server process could derive the key. It protects a stolen database, not a hostile host.',
       },
       {
-        title: 'Twenty-five modules, one route',
+        title: 'Twenty-four modules, one route',
         body: 'app/(app)/m/[module].tsx looks the id up in a Record and renders the component; an unknown id redirects. The shell around it is about 1,240 lines and holds the sidebar and dock, quick capture, the command palette, the session and the conflict dialog. A new module is one file and one entry. The largest are Slipbox at 2,308 lines and Notes at 1,253.',
       },
       {
@@ -112,7 +112,7 @@ export const PROJECTS: Project[] = [
       'Gemini 2.5 Flash',
     ],
     metrics: [
-      { value: '25', label: 'Modules' },
+      { value: '24', label: 'Modules' },
       { value: '28.5k', label: 'Lines of code' },
       { value: '11', label: 'API routes' },
       { value: '02', label: 'Clients, one vault' },
