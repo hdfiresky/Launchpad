@@ -2,6 +2,7 @@ import React from 'react';
 import type { Project } from '../data/projects';
 import { ProjectMetrics } from './ProjectMetrics';
 import { ProjectVisual } from './ProjectVisual';
+import { studyLink } from '../routing';
 import { ArrowUpRightIcon } from './icons/ArrowUpRightIcon';
 
 interface StudyCellProps {
@@ -18,9 +19,8 @@ const StudyCell: React.FC<StudyCellProps> = ({ project, edge, onOpen }) => (
   <article
     className={`cell group relative flex flex-col border-hairline p-5 dark:border-night-line sm:p-6 3xl:p-8 ${edge}`}
   >
-    <button
-      type="button"
-      onClick={() => onOpen(project.id)}
+    <a
+      {...studyLink(project.id, onOpen)}
       aria-label={`Read the ${project.title} case study`}
       className="absolute inset-0 z-10"
     />

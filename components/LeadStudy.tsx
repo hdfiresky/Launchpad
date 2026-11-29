@@ -3,6 +3,7 @@ import type { Project } from '../data/projects';
 import { ProjectMetrics } from './ProjectMetrics';
 import { ProjectVisual } from './ProjectVisual';
 import { DevicePlate } from './DevicePlate';
+import { studyLink } from '../routing';
 import { ArrowUpRightIcon } from './icons/ArrowUpRightIcon';
 
 /** My own descriptions of what each lead figure shows. */
@@ -60,15 +61,14 @@ const Argument: React.FC<{ project: Project; onOpen: (id: string) => void }> = (
     <ProjectMetrics metrics={project.metrics} className="mt-6" />
 
     <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-      <button
-        type="button"
-        onClick={() => onOpen(project.id)}
+      <a
+        {...studyLink(project.id, onOpen)}
         aria-label={`Read the ${project.title} case study`}
         className="tap-block group inline-flex h-11 items-center gap-2 bg-accent px-4 text-[13px] font-medium text-white transition-colors duration-300 hover:bg-accent/90 active:bg-accent/80 dark:bg-night-accent dark:text-night dark:hover:bg-night-accent/90 dark:active:bg-night-accent/80"
       >
         Read case study
         <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-      </button>
+      </a>
 
       {project.links.map((link) => (
         <a

@@ -2,6 +2,7 @@ import React from 'react';
 import type { AppDefinition } from '../types';
 import { CATEGORY_LABELS, formatIndex, indexOfApp } from '../constants';
 import { useModalBehavior } from '../hooks/useModalBehavior';
+import { studyLink } from '../routing';
 import { CloseIcon } from './icons/CloseIcon';
 import { ArrowUpRightIcon } from './icons/ArrowUpRightIcon';
 
@@ -93,16 +94,15 @@ export const DescriptionModal: React.FC<DescriptionModalProps> = ({
           {caseStudyId || app.repoUrl ? (
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-hairline pt-4 dark:border-night-line">
               {caseStudyId ? (
-                <button
-                  type="button"
-                  onClick={() => onOpenStudy(caseStudyId)}
+                <a
+                  {...studyLink(caseStudyId, onOpenStudy)}
                   className="tap-block group inline-flex h-11 items-center gap-1.5 text-[12.5px] text-accent dark:text-night-accent"
                 >
                   <span className="border-b border-accent/40 pb-0.5 transition-colors duration-200 group-hover:border-accent dark:border-night-accent/40 dark:group-hover:border-night-accent">
                     Read the case study
                   </span>
                   <ArrowUpRightIcon className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </button>
+                </a>
               ) : null}
 
               {app.repoUrl ? (

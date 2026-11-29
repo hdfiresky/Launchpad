@@ -26,8 +26,35 @@ export const HOME_TITLE = 'Riwader Nabhan N A — Full-stack developer';
 export const studyTitle = (title: string): string =>
   `${title} — a case study · Riwader Nabhan N A`;
 
-/** `/launchpad/work/<id>/` — trailing slash, one entry per study. */
+/** `/launchpad/work/<id>/` - trailing slash, one entry per study. */
 export const studyPath = (id: string): string => `${BASE_PATH}work/${id}/`;
+
+interface ClickLike {
+  button: number;
+  metaKey: boolean;
+  ctrlKey: boolean;
+  shiftKey: boolean;
+  altKey: boolean;
+  preventDefault: () => void;
+}
+
+/**
+ * An anchor that opens the dossier in place and is still a real link. The href
+ * is the study URL, so a crawler, a middle click or "open in new tab" gets the
+ * prerendered page; only a plain left click is intercepted and handed to the
+ * router. Without the href these controls were invisible to anything that
+ * follows links.
+ */
+export const studyLink = (id: string, open: (id: string) => void) => ({
+  href: studyPath(id),
+  onClick: (event: ClickLike): void => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    open(id);
+  },
+});
 
 const STUDY_SEGMENT = /^work\/([^/]+)\/?$/;
 
