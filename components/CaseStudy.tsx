@@ -31,6 +31,12 @@ interface CaseStudyProps {
   project: Project | null;
   onClose: () => void;
   onSelect: (id: string) => void;
+  /**
+   * Set only for the static study pages: there is no JavaScript to run
+   * `onClose`, so the route back to the index is a real anchor. The
+   * interactive dossier leaves it unset and keeps its close button.
+   */
+  homeHref?: string;
 }
 
 /**
@@ -38,7 +44,7 @@ interface CaseStudyProps {
  * bar for orientation, one measured column for the argument, and the previous
  * and next study at the foot.
  */
-export const CaseStudy: React.FC<CaseStudyProps> = ({ project, onClose, onSelect }) => {
+export const CaseStudy: React.FC<CaseStudyProps> = ({ project, onClose, onSelect, homeHref }) => {
   const panelRef = useModalBehavior<HTMLDivElement>(!!project, onClose);
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -79,6 +85,15 @@ export const CaseStudy: React.FC<CaseStudyProps> = ({ project, onClose, onSelect
             </div>
 
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              {homeHref ? (
+                <a
+                  href={homeHref}
+                  className="tap-block inline-flex h-9 items-center border border-hairline px-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-muted transition-colors duration-200 hover:border-ink/30 hover:text-ink dark:border-night-line dark:text-night-muted dark:hover:border-bone/35 dark:hover:text-bone"
+                >
+                  All work
+                </a>
+              ) : null}
+
               {headerLinks.map((link) => (
                 <a
                   key={link.href}
@@ -93,14 +108,16 @@ export const CaseStudy: React.FC<CaseStudyProps> = ({ project, onClose, onSelect
                 </a>
               ))}
 
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close case study"
-                className="tap flex h-9 w-9 items-center justify-center rounded-[2px] border border-hairline text-muted transition-colors duration-200 hover:border-ink/30 hover:text-ink active:bg-ink/10 dark:border-night-line dark:text-night-muted dark:hover:border-bone/35 dark:hover:text-bone dark:active:bg-bone/10"
-              >
-                <CloseIcon className="h-4 w-4" />
-              </button>
+              {homeHref ? null : (
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close case study"
+                  className="tap flex h-9 w-9 items-center justify-center rounded-[2px] border border-hairline text-muted transition-colors duration-200 hover:border-ink/30 hover:text-ink active:bg-ink/10 dark:border-night-line dark:text-night-muted dark:hover:border-bone/35 dark:hover:text-bone dark:active:bg-bone/10"
+                >
+                  <CloseIcon className="h-4 w-4" />
+                </button>
+              )}
             </div>
           </div>
         </header>

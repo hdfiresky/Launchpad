@@ -48,9 +48,18 @@ interface AppProps {
    * both. `null` means "render the home page".
    */
   initialStudyId?: string | null;
+  /**
+   * Build-time only: render the dossier alone, with no home page behind it.
+   * The dossier is an overlay, so a study page built the normal way carries
+   * the whole home page in front of the case study - around 16,000 characters
+   * of it. A reader, and anything that extracts text, then gets the home page
+   * and never reaches the study. The client never sets this, so the
+   * interactive page keeps its overlay.
+   */
+  solo?: boolean;
 }
 
-const App: React.FC<AppProps> = ({ initialStudyId }) => {
+const App: React.FC<AppProps> = ({ initialStudyId, solo = false }) => {
   const [view, setView] = useLocalStorage<ViewMode>('launchpad:view', 'grid');
   const [filter, setFilter] = useState<FilterId>('all');
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -158,6 +167,25 @@ const App: React.FC<AppProps> = ({ initialStudyId }) => {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [studyId]);
+
+  if (solo) {
+    return (
+      <div
+        id="top"
+        className="relative min-h-[100dvh] bg-paper text-ink dark:bg-night dark:text-bone"
+      >
+        <BackgroundLayers />
+        {/* A static study page has no JavaScript to close it, so the way back
+            is a real link. */}
+        <CaseStudy
+          project={activeStudy}
+          homeHref={BASE_PATH}
+          onClose={closeStudy}
+          onSelect={openStudy}
+        />
+      </div>
+    );
+  }
 
   return (
     <div id="top" className="relative min-h-[100dvh] bg-paper text-ink dark:bg-night dark:text-bone">

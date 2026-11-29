@@ -11,7 +11,7 @@ export const APPS: AppDefinition[] = [
   {
     id: 'dramaverse',
     title: 'Dramaverse',
-    description: 'Track the Asian dramas you watch, rate them, and find the next one.',
+    description: 'A viewing log for Asian dramas: rating, episode progress, a shortlist.',
     longDescription:
       'A viewing log for K-dramas and C-dramas: ratings, watch status, and a shortlist for the evenings when choosing takes longer than watching. Built as a PWA, so it works from the couch.',
     iconUrl: BASE_URL + '/dramaverse/pwa-512x512.webp',
@@ -23,7 +23,7 @@ export const APPS: AppDefinition[] = [
   {
     id: 'novel-finder-pro',
     title: 'Novel Finder Pro',
-    description: 'Search a large web-novel catalogue and narrow it down to something readable.',
+    description: '16,770 translated web novels, filtered in the browser by genre, tag and rating.',
     longDescription:
       'Query thousands of translated web novels by title, genre, and status, then filter down to the few you would actually start tonight. Results open straight on the source site.',
     iconUrl: BASE_URL + '/novel-finder-pro/pwa-512x512.webp',
@@ -35,9 +35,9 @@ export const APPS: AppDefinition[] = [
   {
     id: 'novel-finder-lite',
     title: 'Novel Finder Lite',
-    description: 'The same novel search, stripped to one fast screen.',
+    description: 'The same search and filters, deployed a second time against another catalogue.',
     longDescription:
-      'A smaller Novel Finder for quick lookups: one search field, one result list, nothing else. Useful when you know roughly what you want and have no interest in browsing.',
+      'Built after Pro from the same source: same components, same filters, same URL state, a different catalogue file. Two deployments, one codebase.',
     iconUrl: BASE_URL + '/novel-finder-lite/pwa-512x512.webp',
     href: '/novel-finder-lite/',
     category: 'read',
@@ -45,7 +45,7 @@ export const APPS: AppDefinition[] = [
   {
     id: 'asset-generator',
     title: 'Asset Generator Pro',
-    description: 'One image in, a full set of PWA and extension icons out.',
+    description: 'One square image in, every PWA and extension icon size out, zipped.',
     longDescription:
       'Drop in a square image and get every icon size a PWA or browser extension asks for, zipped and named correctly. It removes a white background first and previews the result before you download.',
     iconUrl: BASE_URL + '/asset-generator/pwa-512x512.webp',
@@ -57,7 +57,7 @@ export const APPS: AppDefinition[] = [
   {
     id: 'ai-powered-task-manager',
     title: 'AI-Powered Task Manager',
-    description: 'A task board that breaks vague jobs into steps you can actually start.',
+    description: 'A three-column board; Gemini splits a task too large to start into smaller ones.',
     longDescription:
       'Tasks move across To do, In progress, and Done. Paste in something too large to begin and the Gemini-backed helper proposes smaller steps. Everything else is an ordinary, fast kanban board.',
     iconUrl: BASE_URL + '/ai-powered-task-manager/pwa-512x512.webp',
@@ -69,7 +69,7 @@ export const APPS: AppDefinition[] = [
   {
     id: 'deploy-helper',
     title: 'Deploy Helper',
-    description: 'A field guide to zero-downtime deploys and instant rollbacks.',
+    description: 'The deploy scripts written down: zip, timestamped directory, symlink swap, one-step rollback.',
     longDescription:
       'The deploy setup behind these apps, written down: GitHub Actions, Nginx with a symlinked release directory, and a rollback that takes one command. Read it as a tutorial or copy the scripts.',
     iconUrl: BASE_URL + '/deploy-helper/pwa-512x512.png',
@@ -81,9 +81,9 @@ export const APPS: AppDefinition[] = [
   {
     id: 'tutorial',
     title: 'Tutorial Generator',
-    description: 'Four agents outline, research, write, and assemble a tutorial while you watch.',
+    description: 'Five stages from topic to finished tutorial, with every handoff shown in a log.',
     longDescription:
-      'Give it a topic and watch the work move between agents: one drafts an outline, one checks facts, one writes each section, one assembles the result. The activity log shows every handoff, which is the interesting part.',
+      'Five stages between a topic and a finished tutorial. Each stage is its own request, and the activity log records what each one returned, which is the part worth reading.',
     iconUrl: BASE_URL + '/tutorial/pwa-512x512.webp',
     href: '/tutorial/',
     category: 'build',
@@ -93,7 +93,7 @@ export const APPS: AppDefinition[] = [
   {
     id: 'playground',
     title: 'Agentic Flow',
-    description: 'Wire AI agents into a flow and watch each answer become the next input.',
+    description: 'A node canvas for Gemini agents; each node passes its output to the next.',
     longDescription:
       'A visual canvas for multi-agent workflows. Drag agent nodes onto the board, connect them with keyword-labelled edges, and run a question through the graph. Every node has its own role prompt and calls Gemini; conditional edges route on the text the previous node returned.',
     iconUrl: '/launchpad/playground-icon.svg',
@@ -105,7 +105,7 @@ export const APPS: AppDefinition[] = [
   {
     id: 'epub-tagger',
     title: 'Epub Tagger',
-    description: 'Reads your EPUBs and tags them so the shelf stays searchable.',
+    description: 'Reads an EPUB in the tab and proposes genre, tone and subject tags from its text.',
     longDescription:
       'Upload a book and the tagger proposes genre, tone, and subject tags from its text. Useful for libraries where filenames stopped being descriptive years ago. Files never leave the browser.',
     iconUrl: BASE_URL + '/epub-tagger/pwa-512x512.webp',
@@ -117,7 +117,7 @@ export const APPS: AppDefinition[] = [
   {
     id: 'epub-search',
     title: 'Epub Search',
-    description: 'Find a phrase inside a whole book in about a second.',
+    description: 'Full-text search inside one EPUB, with the surrounding context around each match.',
     longDescription:
       'Load an EPUB and search it like a document rather than a stack of pages. Matches come with surrounding context, so you can tell whether it is the passage you remembered.',
     iconUrl: BASE_URL + '/epub-search/pwa-512x512.webp',
@@ -170,7 +170,7 @@ export const APPS: AppDefinition[] = [
   {
     id: 'speed',
     title: 'Speed',
-    description: 'RSVP reading: one word at a time, as fast as you can follow.',
+    description: 'RSVP reading: one word per flash, with speed and chunk size adjustable.',
     longDescription:
       'Upload an ebook and read it in rapid serial visual presentation, one word per flash. There is no eye movement, so the pace is set by comprehension rather than by line length. Speed and chunk size are adjustable.',
     iconUrl: BASE_URL + '/speed/pwa-512x512.png',
