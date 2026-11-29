@@ -14,6 +14,15 @@ import { CaseStudy } from './components/CaseStudy';
 import { APPS, DISCIPLINES, spellCountTitle } from './constants';
 import { projectById } from './data/projects';
 import { useLocalStorage } from './hooks/useLocalStorage';
+import {
+  BASE_PATH,
+  HOME_TITLE,
+  isStudyPath,
+  studyIdFromLocation,
+  studyIdFromPath,
+  studyPath,
+  studyTitle,
+} from './routing';
 import type { AppDefinition, FilterId, ViewMode } from './types';
 
 /** Fixed, non-interactive atmosphere: faint rule grid, two washes, film grain. */
@@ -32,12 +41,23 @@ const isApplePlatform = (): boolean =>
 
 const toolkitTitle = `${spellCountTitle(APPS.length)} tools, one shelf.`;
 
-const App: React.FC = () => {
+interface AppProps {
+  /**
+   * The study the markup is rendered with. The build sets it per page; the
+   * client leaves it out and reads the URL instead, so one component serves
+   * both. `null` means "render the home page".
+   */
+  initialStudyId?: string | null;
+}
+
+const App: React.FC<AppProps> = ({ initialStudyId }) => {
   const [view, setView] = useLocalStorage<ViewMode>('launchpad:view', 'grid');
   const [filter, setFilter] = useState<FilterId>('all');
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [selectedApp, setSelectedApp] = useState<AppDefinition | null>(null);
-  const [studyId, setStudyId] = useState<string | null>(null);
+  const [studyId, setStudyId] = useState<string | null>(() =>
+    initialStudyId === undefined ? studyIdFromLocation() : initialStudyId,
+  );
 
   const shortcutLabel = useMemo(() => (isApplePlatform() ? '⌘K' : 'Ctrl K'), []);
 
@@ -52,11 +72,66 @@ const App: React.FC = () => {
   const closePalette = useCallback(() => setPaletteOpen(false), []);
   const openDetails = useCallback((app: AppDefinition) => setSelectedApp(app), []);
   const closeDetails = useCallback(() => setSelectedApp(null), []);
+
+  /**
+   * Every entry point funnels through here — the Work cards, the toolkit modal
+   * and the palette — so a study always has a URL and a history entry.
+   */
   const openStudy = useCallback((id: string) => {
     setSelectedApp(null);
     setStudyId(id);
+
+    if (typeof window !== 'undefined') {
+      window.history.pushState({ study: id }, '', studyPath(id));
+    }
   }, []);
-  const closeStudy = useCallback(() => setStudyId(null), []);
+
+  /**
+   * Close means "go back" only when this entry is one we pushed. A deep link
+   * has no entry of ours behind it, so it is rewritten to the home URL in
+   * place — Back afterwards leaves the site rather than reopening the study.
+   */
+  const closeStudy = useCallback(() => {
+    if (typeof window === 'undefined') {
+      setStudyId(null);
+      return;
+    }
+
+    if (window.history.state?.study) {
+      window.history.back();
+      return;
+    }
+
+    window.history.replaceState(null, '', BASE_PATH);
+    setStudyId(null);
+  }, []);
+
+  // Back and Forward are the source of truth; the state above is the render.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const onPopState = () => setStudyId(studyIdFromLocation());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // A study-shaped URL this build does not ship would render the home page
+  // behind a study URL; put the URL back where the reader actually is.
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.history.state?.study) return;
+
+    const path = window.location.pathname;
+    if (isStudyPath(path) && !studyIdFromPath(path)) {
+      window.history.replaceState(null, '', BASE_PATH);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+
+    const project = studyId ? projectById(studyId) : null;
+    document.title = project ? studyTitle(project.title) : HOME_TITLE;
+  }, [studyId]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -156,7 +231,7 @@ const App: React.FC = () => {
 
       <CommandPalette isOpen={paletteOpen} onClose={closePalette} onOpenStudy={openStudy} />
       <DescriptionModal app={selectedApp} onClose={closeDetails} onOpenStudy={openStudy} />
-      <CaseStudy project={activeStudy} onClose={closeStudy} onSelect={setStudyId} />
+      <CaseStudy project={activeStudy} onClose={closeStudy} onSelect={openStudy} />
     </div>
   );
 };
