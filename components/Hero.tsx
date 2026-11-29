@@ -1,23 +1,34 @@
 import React from 'react';
-import { NowCard } from './NowCard';
+import { HeroPlate } from './HeroPlate';
+import { NowStrip } from './NowStrip';
 import { ArrowDownIcon } from './icons/ArrowDownIcon';
 import { ArrowUpRightIcon } from './icons/ArrowUpRightIcon';
-import { APPS } from '../constants';
-import { HERO_STATS, PROFILE } from '../data/profile';
+import { PROFILE } from '../data/profile';
 
-const releases = HERO_STATS[1].value;
+interface HeroProps {
+  onOpenStudy: (id: string) => void;
+}
 
 /**
- * The name is the statement: three lines of display type, set flush left. The
- * claim from the previous build drops to a deck line beneath it, so the page
- * opens with a person rather than a slogan.
+ * The name is the statement: three lines of display type, set flush left, with
+ * the claim beneath it. Beside them, one whole app screen — the flagship, framed
+ * to its own shape and running the height of the first screen, so the page opens
+ * with a working thing rather than a list of them.
+ *
+ * Order: role, name, claim, plate, copy. Below `lg` that is one column, claim
+ * above the screen so a phone reads what this is before it scrolls. From `lg`
+ * the plate is taken out of the flow and pinned to the grid's right edge at a
+ * viewport height, so it hangs below the buttons without stretching the rows.
  */
-export const Hero: React.FC = () => (
-  <section className="shell relative pb-12 pt-12 sm:pt-16 lg:pb-16 lg:pt-20 3xl:pt-24">
-    <div className="grid gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-12 3xl:gap-16">
-      <div className="lg:col-span-7">
+export const Hero: React.FC<HeroProps> = ({ onOpenStudy }) => (
+  <section className="shell relative pb-12 pt-6 sm:pt-16 lg:pb-16 lg:pt-20 3xl:pt-24">
+    <div
+      className="relative grid gap-6 lg:min-h-[var(--plate-h)] lg:grid-cols-12 lg:content-start lg:gap-x-8 lg:gap-y-0 xl:gap-x-12 3xl:gap-x-16"
+      style={{ '--plate-h': 'clamp(620px, 80svh, 880px)' } as React.CSSProperties}
+    >
+      <div className="lg:col-span-8 lg:row-start-1">
         <p
-          className="rise flex flex-col gap-y-1 font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted dark:text-night-muted sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2.5 sm:text-[9.5px] sm:tracking-[0.22em] 2xl:text-[10px]"
+          className="rise flex flex-col gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted dark:text-night-muted sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2.5 sm:tracking-[0.2em]"
           style={{ animationDelay: '40ms' }}
         >
           <span className="flex items-center gap-2.5">
@@ -46,10 +57,12 @@ export const Hero: React.FC = () => (
             </span>
           ))}
         </h1>
+      </div>
 
+      <div className="lg:col-span-8 lg:row-start-2 lg:mt-6">
         <p
-          className="rise mt-6 max-w-[30ch] font-display text-[clamp(1.15rem,1.9vw,1.75rem)] italic leading-[1.32] tracking-[-0.01em] text-ink/80 dark:text-bone/80 sm:max-w-[38ch]"
-          style={{ animationDelay: '130ms' }}
+          className="rise max-w-[20rem] font-display text-[clamp(1.15rem,1.9vw,1.75rem)] italic leading-[1.32] tracking-[-0.01em] text-ink/80 dark:text-bone/80 sm:max-w-[46rem]"
+          style={{ animationDelay: '170ms' }}
         >
           {PROFILE.headline.map((line, index) => (
             <span key={line}>
@@ -58,17 +71,21 @@ export const Hero: React.FC = () => (
             </span>
           ))}
         </p>
+      </div>
 
+      <HeroPlate onOpenStudy={onOpenStudy} />
+
+      <div className="lg:col-span-8 lg:row-start-3 lg:mt-5">
         <p
-          className="rise mt-5 max-w-[54ch] text-[15.5px] leading-[1.65] text-muted dark:text-night-muted sm:text-[16.5px] 2xl:text-[18px] 3xl:max-w-[58ch] 3xl:text-[19px]"
-          style={{ animationDelay: '170ms' }}
+          className="rise max-w-[33rem] text-[15.5px] leading-[1.65] text-muted dark:text-night-muted sm:max-w-[35rem] sm:text-[16.5px] 2xl:text-[18px] 3xl:max-w-[40rem] 3xl:text-[19px]"
+          style={{ animationDelay: '210ms' }}
         >
           {PROFILE.intro}
         </p>
 
         <div
           className="rise mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
-          style={{ animationDelay: '210ms' }}
+          style={{ animationDelay: '250ms' }}
         >
           <a
             href="#work"
@@ -100,20 +117,9 @@ export const Hero: React.FC = () => (
           </a>
         </div>
       </div>
-
-      <div className="lg:col-span-5 lg:border-l lg:border-hairline/80 lg:pl-8 dark:lg:border-night-line/80 xl:pl-10 3xl:pl-14">
-        <NowCard />
-      </div>
     </div>
 
-    <div
-      className="rise mt-12 hidden items-center justify-between gap-6 border-t border-hairline pt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted dark:border-night-line dark:text-night-muted sm:flex lg:mt-14 3xl:mt-16 3xl:text-[11px]"
-      style={{ animationDelay: '320ms' }}
-    >
-      <span>One developer · {APPS.length} apps</span>
-      <span>{releases} releases · two deploy paths</span>
-      <span>{PROFILE.location}</span>
-    </div>
+    <NowStrip />
   </section>
 );
 
