@@ -1,0 +1,9 @@
+/*
+ * Tailwind is compiled here at build time rather than pulled from the Play CDN.
+ * Two reasons: the page's whole visual layer stops depending on a third-party
+ * script executing in production, and the prerendered HTML is styled for a
+ * reader who has JavaScript off, which the CDN could never do.
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
